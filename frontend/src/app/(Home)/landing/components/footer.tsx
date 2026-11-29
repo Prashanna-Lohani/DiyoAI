@@ -19,11 +19,11 @@ export function DashboardFiveFooter({ settings }: { settings: SiteSettings }) {
   return (
     <footer
       id="cta"
-      className="scroll-mt-24 border-t border-primary/20 bg-tint-3 px-6 py-16 md:px-8 lg:px-12"
+      className="scroll-mt-24 border-t border-primary/20 bg-tint-3 px-6 py-12 md:px-8 md:py-16 lg:px-12"
     >
       <div className="mx-auto max-w-312">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <div className="mb-3.5 inline-block max-w-full">
               <Image
                 src={settings.logo}
@@ -78,21 +78,21 @@ export function DashboardFiveFooter({ settings }: { settings: SiteSettings }) {
 
           {settings.nav.filter((group) => group.items?.length).map((group) => (
             <div key={group.label}>
-              <h2 className="mb-4 text-sm font-bold text-foreground">
+              <h2 className="mb-2 text-sm font-bold text-foreground md:mb-4">
                 {group.label}
               </h2>
               {group.items?.map((link) => (
                 <NavAnchor
                   key={link.label}
                   item={link}
-                  className="block py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                  className="block py-1.5 text-sm text-muted-foreground transition-colors hover:text-primary md:py-2"
                 />
               ))}
             </div>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap justify-between gap-3 border-t border-primary/15 pt-6 text-sm text-muted-foreground">
+        <div className="mt-10 flex flex-wrap justify-between md:mt-14 gap-3 border-t border-primary/15 pt-6 text-sm text-muted-foreground">
           <span>© {new Date().getFullYear()} {footer.copyright}</span>
           <span>{footer.legal}</span>
         </div>

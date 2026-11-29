@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { SplashScreen } from "@/components/splash-screen";
 import { getSiteContent } from "@/content";
 
 import "./globals.css";
@@ -38,11 +39,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Applies the saved (or system) theme before first paint to avoid a flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}try{if(sessionStorage.getItem("splashSeen"))document.documentElement.dataset.splash="off"}catch(e){}`,
           }}
         />
       </head>
       <body className='min-h-full flex flex-col'>
+        <SplashScreen />
         {children}
       </body>
     </html>
