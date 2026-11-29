@@ -13,7 +13,7 @@ const subscribe = (notify: () => void) => {
 };
 const getSnapshot = () => document.documentElement.classList.contains("dark");
 
-/** Switches between light and dark; the choice is remembered in localStorage. */
+/** Switches between light and dark; an override is remembered until it matches the system theme again. */
 export function ThemeToggle({ className }: { className?: string }) {
   const dark = useSyncExternalStore(subscribe, getSnapshot, () => false);
 
@@ -21,7 +21,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     const next = !dark;
     document.documentElement.classList.toggle("dark", next);
     try {
-      localStorage.setItem("theme", next ? "dark" : "light");
+      // Choosing the same theme as the system goes back to following it.
+      if (next === matchMedia("(prefers-color-scheme: dark)").matches) {
+        localStorage.removeItem("theme");
+      } else {
+        localStorage.setItem("theme", next ? "dark" : "light");
+      }
     } catch {}
   };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { ThemeSync } from "@/components/theme-sync";
 import { SplashScreen } from "@/components/splash-screen";
 import { getSiteContent } from "@/content";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className='min-h-full flex flex-col'>
+        <ThemeSync />
         <SplashScreen />
         {children}
       </body>
