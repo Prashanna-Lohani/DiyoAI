@@ -1,0 +1,69 @@
+{
+  "eyebrow": "Preserve & develop",
+  "heading": "Language",
+  "headingHighlight": "Preservation",
+  "leadTitle": "From a spoken word to a living resource",
+  "leadText": "this is the changes",
+  "flow": [
+    "Collection",
+    "Annotation",
+    "Revitalization",
+    "Prashanna"
+  ],
+  "stages": [
+    {
+      "no": "01",
+      "kicker": "Listen & document",
+      "title": "Language Data Collection",
+      "description": "Collect speech, voices and language data to document how languages are spoken and used.",
+      "resourceLabel": "Voice / Speech / Text",
+      "bottom": "Spoken language → Documented resources",
+      "variant": "waveform"
+    },
+    {
+      "no": "02",
+      "kicker": "Understand & structure",
+      "title": "Language Annotation",
+      "description": "Transcribe, label and organize collected material into structured language datasets.",
+      "resourceLabel": "Resources → Structured data",
+      "bottom": "Documented resources → Structured datasets",
+      "variant": "tags",
+      "word": "भाषा",
+      "tags": [
+        "Text",
+        "Meaning",
+        "Context"
+      ]
+    },
+    {
+      "no": "03",
+      "kicker": "Preserve & enable",
+      "title": "Language Revitalization",
+      "description": "Develop linguistic resources for digital use, supporting the preservation and revitalization of languages.",
+      "resourceLabel": "Resources for the future",
+      "bottom": "Structured datasets → Living language resources",
+      "variant": "orbit",
+      "orbit": [
+        "भाषा",
+        "Documentation",
+        "Digital use",
+        "Revitalization"
+      ]
+    }
+  ],
+  "initiativesEyebrow": "The work continues through our initiatives",
+  "initiativesHeading": "Rooted in language, built for its future",
+  "initiativesText": "Our in-house language initiatives, NepSwor and YetiVoices, focus on documenting, preserving and developing resources for regional and Himalayan languages.",
+  "initiativeLabel": "Language preservation initiative",
+  "initiatives": [
+    {
+      "name": "NepSwor",
+      "art": "glyph"
+    },
+    {
+      "name": "YetiVoices",
+      "art": "mountains"
+    }
+  ],
+  "initiativesFootnote": "Documenting voices · Structuring knowledge · Developing language resources"
+}

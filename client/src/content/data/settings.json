@@ -1,0 +1,234 @@
+{
+  "siteTitle": "Diyo AI",
+  "siteDescription": "Leading in Speech and Language AI for low-resource settings: conversational AI, speech technology and language solutions built for Nepali and the languages of Nepal.",
+  "primaryColor": "#2473cc",
+  "banner": {
+    "enabled": true,
+    "text": "Design mockup · Diyo AI homepage concept · for review & feedback"
+  },
+  "navCta": {
+    "label": "Contact us",
+    "href": "/contact"
+  },
+  "nav": [
+    {
+      "label": "Services",
+      "items": [
+        {
+          "label": "Translation",
+          "href": "/services/translation",
+          "internalLink": true
+        },
+        {
+          "label": "Text-to-Speech",
+          "href": "/services/text-to-speech",
+          "internalLink": true
+        },
+        {
+          "label": "Speech-to-Text",
+          "href": "/services/speech-to-text",
+          "internalLink": true
+        },
+        {
+          "label": "Subtitling",
+          "href": "/services/subtitling",
+          "internalLink": true
+        }
+      ]
+    },
+    {
+      "label": "Solutions",
+      "items": [
+        {
+          "label": "Conversational AI",
+          "href": "/solutions/conversational-ai",
+          "internalLink": true
+        },
+        {
+          "label": "AI Agents",
+          "href": "/solutions/ai-agents",
+          "internalLink": true
+        },
+        {
+          "label": "AI Calling Assistants",
+          "href": "/solutions/ai-calling-assistants",
+          "internalLink": true
+        },
+        {
+          "label": "Website Assistant",
+          "href": "/solutions/website-assistant",
+          "internalLink": true
+        },
+        {
+          "label": "Prashanna Agent ",
+          "href": "/Prashanna",
+          "internalLink": false
+        }
+      ]
+    },
+    {
+      "label": "Products",
+      "items": [
+        {
+          "label": "Agent Studio",
+          "href": "https://agentstudio.diyo.ai/",
+          "externalLink": true
+        },
+        {
+          "label": "Golu",
+          "href": "https://www.diyo.ai/golu",
+          "externalLink": true
+        },
+        {
+          "label": "Muna",
+          "href": "https://www.diyo.ai/muna",
+          "externalLink": true
+        },
+        {
+          "label": "Juna",
+          "href": "https://safeabortion.diyo.ai",
+          "externalLink": true
+        }
+      ]
+    },
+    {
+      "label": "More",
+      "items": [
+        {
+          "label": "Language Preservation",
+          "href": "/language-preservation",
+          "internalLink": true
+        },
+        {
+          "label": "Developers & Docs",
+          "href": "/developers",
+          "internalLink": true
+        },
+        {
+          "label": "Blog",
+          "href": "/blog",
+          "internalLink": true
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing",
+          "internalLink": true
+        },
+        {
+          "label": "Contact",
+          "href": "/contact",
+          "internalLink": true
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "email": "info@diyo.ai",
+    "phone": "+977 9851362842",
+    "address": "Jwagal, Lalitpur"
+  },
+  "footer": {
+    "tagline": "Leading in Speech and Language AI for low-resource settings: building AI for the languages of Nepal and beyond.",
+    "contactHeading": "Start a conversation",
+    "groups": [
+      {
+        "title": "Language Services",
+        "links": [
+          {
+            "label": "Translation",
+            "href": "#services"
+          },
+          {
+            "label": "Text to Speech",
+            "href": "#services"
+          },
+          {
+            "label": "Speech to Text",
+            "href": "#services"
+          },
+          {
+            "label": "Subtitling",
+            "href": "#services"
+          },
+          {
+            "label": "Platform",
+            "href": "#services"
+          },
+          {
+            "label": "API",
+            "href": "#services"
+          }
+        ]
+      },
+      {
+        "title": "Language Solutions",
+        "links": [
+          {
+            "label": "Conversational AI",
+            "href": "#conversational-ai"
+          },
+          {
+            "label": "AI Agents",
+            "href": "#ai-agents"
+          },
+          {
+            "label": "Agent Studio",
+            "href": "#ai-agents"
+          },
+          {
+            "label": "AI Calling Assistants",
+            "href": "#ai-calling"
+          }
+        ]
+      },
+      {
+        "title": "Language Preservation",
+        "links": [
+          {
+            "label": "Language Data Collection",
+            "href": "#preservation"
+          },
+          {
+            "label": "Language Annotation",
+            "href": "#preservation"
+          },
+          {
+            "label": "Language Revitalization",
+            "href": "#preservation"
+          },
+          {
+            "label": "NepSwor",
+            "href": "#preservation"
+          },
+          {
+            "label": "YetiVoices",
+            "href": "#preservation"
+          }
+        ]
+      },
+      {
+        "title": "Developers",
+        "links": [
+          {
+            "label": "APIs",
+            "href": "#services"
+          },
+          {
+            "label": "Documentation",
+            "href": "#services"
+          },
+          {
+            "label": "SDKs",
+            "href": "#services"
+          },
+          {
+            "label": "Integrations",
+            "href": "#services"
+          }
+        ]
+      }
+    ],
+    "copyright": "Diyo AI · Kathmandu, Nepal",
+    "legal": "Privacy · Terms · Security & Responsible AI"
+  }
+}
