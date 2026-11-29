@@ -16,7 +16,7 @@ export function DashboardFiveTestimonials({
   return (
     <section
       id="testimonials"
-      className="overflow-hidden bg-gradient-to-b from-white to-[#f3f8fe] py-16 lg:py-24"
+      className="overflow-hidden bg-gradient-to-b from-card to-tint-2 py-16 lg:py-24"
     >
       <FadeIn className="mx-auto max-w-312 px-6 text-center md:px-8 lg:px-12">
         <span className="mb-4 block text-xs font-bold tracking-widest text-primary uppercase">
@@ -32,7 +32,7 @@ export function DashboardFiveTestimonials({
             items={items}
             duration={150}
             renderItem={(t) => (
-              <figure className="relative flex h-52 w-72 flex-col justify-between rounded-2xl border border-primary/15 bg-white p-6 text-left text-foreground transition-shadow duration-300 hover:shadow-lg sm:w-96">
+              <figure className="relative flex h-52 w-72 flex-col justify-between rounded-2xl border border-primary/15 bg-card p-6 text-left text-foreground transition-shadow duration-300 hover:shadow-lg sm:w-96">
                 <span
                   aria-hidden="true"
                   className="absolute top-3 right-5 font-serif text-6xl leading-none text-primary/15"

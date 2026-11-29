@@ -9,7 +9,7 @@ export function DashboardFivePreservation({
   return (
     <section
       id="preservation"
-      className="bg-[#f3f8fe] py-16 text-muted-foreground lg:py-24"
+      className="bg-tint-2 py-16 text-muted-foreground lg:py-24"
     >
       <div className="mx-auto max-w-312 px-6 md:px-8 lg:px-12">
         <FadeIn>
@@ -55,7 +55,7 @@ export function DashboardFivePreservation({
               delay={i * 0.08}
               className="grid grid-cols-1 gap-6 sm:grid-cols-[48px_1fr_1fr] sm:gap-9"
             >
-              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-white text-xs text-primary">
+              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-card text-xs text-primary">
                 {stage.no}
               </div>
               <div>
@@ -67,7 +67,7 @@ export function DashboardFivePreservation({
                   {stage.description}
                 </p>
               </div>
-              <div className="flex min-h-56 flex-col justify-between rounded-xl border-y border-primary/15 bg-gradient-to-br from-white to-white/40 px-6 py-5">
+              <div className="flex min-h-56 flex-col justify-between rounded-xl border-y border-primary/15 bg-gradient-to-br from-card to-card/40 px-6 py-5">
                 <span className="text-[0.65rem] tracking-widest text-muted-foreground uppercase">
                   {stage.resourceLabel}
                 </span>

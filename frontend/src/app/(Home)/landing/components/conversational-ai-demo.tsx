@@ -16,10 +16,10 @@ function ChatView({ content }: { content: Content }) {
       <div className="max-w-[80%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground">
         {content.chatUserMessage}
       </div>
-      <div className="max-w-[80%] self-start rounded-2xl rounded-bl-sm border border-border bg-white px-4 py-2.5 text-sm text-foreground">
+      <div className="max-w-[80%] self-start rounded-2xl rounded-bl-sm border border-border bg-card px-4 py-2.5 text-sm text-foreground">
         {content.chatBotMessage}
       </div>
-      <div className="mt-1 flex items-center gap-2 self-start rounded-full border border-border bg-white px-3 py-1.5 text-xs text-muted-foreground">
+      <div className="mt-1 flex items-center gap-2 self-start rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
         <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         {content.chatHint}
       </div>
@@ -39,7 +39,7 @@ function VoiceView({ content }: { content: Content }) {
           />
         ))}
       </span>
-      <div className="w-full rounded-xl border border-border bg-white px-4 py-3 text-center text-sm text-foreground">
+      <div className="w-full rounded-xl border border-border bg-card px-4 py-3 text-center text-sm text-foreground">
         {content.voiceTranscript}
       </div>
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -59,11 +59,11 @@ export function ConversationalAIDemo({ content }: { content: Content }) {
   const active = MODES.find((m) => m.id === mode)!;
 
   return (
-    <div className="rounded-2xl border border-primary/15 bg-[#e8f1fc] p-5 sm:p-6">
+    <div className="rounded-2xl border border-primary/15 bg-tint p-5 sm:p-6">
       <div
         role="tablist"
         aria-label="Conversation type"
-        className="grid grid-cols-2 gap-1 rounded-full bg-white/70 p-1"
+        className="grid grid-cols-2 gap-1 rounded-full bg-card/70 p-1"
       >
         {MODES.map((m) => {
           const Icon = m.icon;
@@ -88,7 +88,7 @@ export function ConversationalAIDemo({ content }: { content: Content }) {
         })}
       </div>
 
-      <div className="mt-5 min-h-44 rounded-xl bg-white/60 p-4">
+      <div className="mt-5 min-h-44 rounded-xl bg-card/60 p-4">
         {mode === "chat" ? (
           <ChatView content={content} />
         ) : (

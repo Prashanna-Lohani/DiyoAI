@@ -63,7 +63,7 @@ export function DashboardFiveHero({ content }: { content: Hero }) {
           src={content.backgroundImage}
           alt=''
           priority
-          className='h-44 w-full object-cover object-bottom select-none sm:h-64 lg:h-auto'
+          className='h-44 w-full object-cover object-bottom select-none sm:h-64 lg:h-auto dark:opacity-[0.12]'
         />
       </motion.div>
       <div className='relative z-10 mx-auto grid max-w-312 grid-cols-1 items-center gap-12 px-6 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:px-12'>
@@ -119,7 +119,7 @@ export function DashboardFiveHero({ content }: { content: Hero }) {
             <Button
               size='lg'
               variant='outline'
-              className='rounded-lg bg-white px-8 transition-transform hover:-translate-y-0.5'
+              className='rounded-lg bg-card px-8 transition-transform hover:-translate-y-0.5'
               render={<a href={content.secondaryCta.href} />}
             >
               {content.secondaryCta.label}
@@ -134,7 +134,7 @@ export function DashboardFiveHero({ content }: { content: Hero }) {
           <div>
             <div
               id='demo'
-              className='rounded-2xl border border-border bg-white p-5 text-left shadow-xl'
+              className='rounded-2xl border border-border bg-card p-5 text-left shadow-xl'
             >
               <div className='mb-4 flex items-center justify-between gap-3'>
                 <h2 className='text-sm font-semibold text-muted-foreground'>

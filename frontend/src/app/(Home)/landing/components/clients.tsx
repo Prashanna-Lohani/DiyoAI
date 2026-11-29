@@ -36,7 +36,7 @@ function LogoRow({
               <Image
                 src={item.logo}
                 alt={item.name}
-                className="h-12 w-auto max-w-24 object-contain"
+                className="h-12 w-auto max-w-24 rounded-md object-contain dark:bg-white dark:p-1.5"
               />
               <span className="max-w-40 text-xs text-muted-foreground">
                 {item.name}

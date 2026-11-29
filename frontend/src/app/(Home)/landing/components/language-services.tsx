@@ -1,296 +1,56 @@
-"use client";
-
-import { useState, type CSSProperties } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
 
 import { FadeIn } from "@/components/ui/fade-in";
 import type { PageContent } from "@/content";
-import { cn } from "@/lib/utils";
+import { SERVICE_PAGES } from "@/content/services-pages";
 
 type Services = PageContent["services"];
 
-function ExampleValue({ value, lang }: { value: string; lang?: string }) {
-  if (value === "wave") {
-    return (
-      <span
-        role="img"
-        aria-label="Illustration of a speech waveform"
-        className="mx-auto flex h-16 w-full max-w-56 items-center justify-center gap-1"
-      >
-        {Array.from({ length: 24 }).map((_, i) => (
-          <span
-            key={i}
-            className="block w-1.5 rounded-full bg-primary"
-            style={{
-              height: `${[30, 60, 90, 45, 75][i % 5]}%`,
-            }}
-          />
-        ))}
-      </span>
-    );
-  }
-  return (
-    <span className="block w-full" lang={lang}>
-      {value}
-    </span>
-  );
-}
-
-type Choice = Services["choices"][number];
-
-function ExampleBody({
-  choice,
-  compact,
-}: {
-  choice: Choice;
-  compact?: boolean;
-}) {
-  const size = compact ? "text-h3" : "text-h2";
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
-      <motion.span
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="text-xs tracking-widest text-muted-foreground uppercase"
-      >
-        {choice.example.label}
-      </motion.span>
-      <motion.span
-        initial={{ opacity: 0, x: -14 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4, delay: 0.1 }}
-        className={cn(
-          "w-full text-balance text-primary",
-          choice.example.source.length <= 45
-            ? "lg:whitespace-nowrap"
-            : "line-clamp-3 px-2 text-h3 leading-[1.7]",
-          choice.example.source.length <= 45 && size,
-        )}
-        lang={choice.example.sourceLang}
-      >
-        <ExampleValue
-          value={choice.example.source}
-          lang={choice.example.sourceLang}
-        />
-      </motion.span>
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, delay: 0.25 }}
-        className="text-2xl text-primary"
-      >
-        ↓
-      </motion.span>
-      <motion.strong
-        initial={{ opacity: 0, x: 14 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4, delay: 0.35 }}
-        className={cn(
-          "w-full text-balance text-foreground",
-          choice.example.output.length <= 45
-            ? "lg:whitespace-nowrap"
-            : "line-clamp-3 px-2 text-h3 leading-[1.7]",
-          choice.example.output.length <= 45 && size,
-        )}
-      >
-        <ExampleValue value={choice.example.output} />
-      </motion.strong>
-      {choice.example.roman && (
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.45 }}
-          className="flex flex-col items-center gap-1"
-        >
-          <span className="text-xs tracking-widest text-primary uppercase">
-            {choice.example.romanLabel}
-          </span>
-          <span className="text-sm text-foreground/80">
-            {choice.example.roman}
-          </span>
-        </motion.span>
-      )}
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.55 }}
-        className="max-w-64 text-sm text-muted-foreground"
-      >
-        {choice.example.caption}
-      </motion.span>
-    </div>
-  );
-}
-
-const GRID_BG: CSSProperties = {
-  backgroundImage:
-    "linear-gradient(90deg, transparent calc(100% - 1px), rgba(36,115,204,0.06) 1px), linear-gradient(transparent calc(100% - 1px), rgba(36,115,204,0.06) 1px)",
-  backgroundSize: "32px 32px",
-};
-
+/** Compact overview; the detailed content lives on each /services/[slug] page. */
 export function DashboardFiveLanguageServices({
   content,
 }: {
   content: Services;
 }) {
-  const [selectedId, setSelectedId] = useState(content.choices[0]?.id);
-  const selected =
-    content.choices.find((c) => c.id === selectedId) ?? content.choices[0];
-  if (!selected) return null;
-
   return (
     <section id="services" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-312 px-6 md:px-8 lg:px-12">
         <FadeIn className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <div>
-            <h2 className="text-display text-foreground">
-              {content.heading}{" "}
-              <span className="text-primary">{content.headingHighlight}</span>
-            </h2>
-          </div>
+          <h2 className="text-display text-foreground">
+            {content.heading}{" "}
+            <span className="text-primary">{content.headingHighlight}</span>
+          </h2>
           <p className="text-body-lg text-muted-foreground">{content.intro}</p>
         </FadeIn>
 
-        <FadeIn
-          delay={0.1}
-          className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10"
-        >
-          {/* Desktop example panel */}
-          <div
-            className="relative hidden min-h-[320px] flex-col rounded-2xl border border-primary/15 bg-[#e8f1fc] p-6 lg:flex"
-            style={GRID_BG}
-          >
-            <div className="flex items-center justify-between text-xs font-semibold text-primary">
-              <span>{content.panelLabel}</span>
-              <span>{content.panelGlyph}</span>
-            </div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selected.id}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="flex flex-1 flex-col"
-              >
-                <ExampleBody choice={selected} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="border-t border-border">
-            {content.choices.map((choice) => {
-              const active = selected.id === choice.id;
-              return (
-                <div key={choice.id} className="border-b border-border">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(choice.id)}
-                    aria-pressed={active}
-                    aria-expanded={active}
-                    className={cn(
-                      "relative grid w-full grid-cols-[24px_1fr_24px] items-start gap-4 py-6 pl-4 text-left outline-none transition-colors focus-visible:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset",
-                      active && "text-primary",
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="service-choice-indicator"
-                        className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-primary"
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 32,
-                        }}
-                      />
-                    )}
-                    <span className="pt-1.5 text-xs text-muted-foreground">
-                      {choice.no}
-                    </span>
-                    <span>
-                      <strong
-                        className={cn(
-                          "block text-h3",
-                          active ? "text-primary" : "text-foreground",
-                        )}
-                      >
-                        {choice.title}
-                      </strong>
-                      <span className="mt-1.5 block max-w-md text-sm text-muted-foreground">
-                        {choice.description}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "text-xl transition-transform duration-300",
-                        active
-                          ? "translate-x-1 text-primary"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      →
-                    </span>
-                  </button>
-
-                  {/* Mobile / tablet: example sits directly under its active tab */}
-                  <AnimatePresence initial={false}>
-                    {active && (
-                      <motion.div
-                        key="example"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: "easeInOut" }}
-                        className="overflow-hidden lg:hidden"
-                      >
-                        <div
-                          className="mb-5 flex flex-col rounded-2xl border border-primary/15 bg-[#e8f1fc] p-5"
-                          style={GRID_BG}
-                        >
-                          <ExampleBody choice={choice} compact />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </FadeIn>
-
-        <FadeIn
-          delay={0.15}
-          className="mt-10 rounded-2xl border-t-4 border-primary bg-[#e8f1fc] p-6 sm:p-8"
-        >
-          <span className="mb-5 block text-[0.65rem] font-bold tracking-widest text-primary uppercase">
-            {content.access.eyebrow}
-          </span>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
-            <div className="md:pr-8">
-              <h3 className="text-h3 text-foreground">{content.access.title}</h3>
-              <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-                {content.access.intro}
-              </p>
-            </div>
-            <div className="border-t border-primary/20 pt-6 md:border-t-0 md:border-l md:px-8 md:pt-0">
-              <h4 className="text-h3 text-foreground">
-                {content.access.platformTitle}
-              </h4>
-              <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-                {content.access.platformText}
-              </p>
-            </div>
-            <div className="border-t border-primary/20 pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
-              <h4 className="text-h3 text-foreground">
-                {content.access.apiTitle}
-              </h4>
-              <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-                {content.access.apiText}
-              </p>
-            </div>
-          </div>
-        </FadeIn>
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {content.choices.map((choice, i) => {
+            const page = SERVICE_PAGES.find((p) => p.id === choice.id);
+            return (
+              <FadeIn key={choice.id} delay={i * 0.08}>
+                <Link
+                  href={page ? `/services/${page.slug}` : "#"}
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-tint hover:shadow-md"
+                >
+                  <span className="text-xs font-bold tracking-widest text-primary/50">
+                    {choice.no}
+                  </span>
+                  <strong className="mt-3 block text-h3 text-foreground">
+                    {choice.title}
+                  </strong>
+                  <span className="mt-2 block flex-1 text-sm text-muted-foreground">
+                    {choice.description}
+                  </span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                    Learn more
+                    <FiArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </FadeIn>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

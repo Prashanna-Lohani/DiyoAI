@@ -50,6 +50,7 @@ export function DashboardFive({ content }: { content: SiteContent }) {
         )}
         <DashboardFiveNavbar
           logo={settings.logo}
+          logoDark={settings.logoDark}
           nav={settings.nav}
           cta={settings.navCta}
         />

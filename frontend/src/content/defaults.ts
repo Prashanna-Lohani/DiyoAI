@@ -1,4 +1,5 @@
 import DiyoLogo from "@/assets/images/Diyo-Brand.png";
+import DiyoLogoDark from "@/assets/images/Diyo-Brand-dark.png";
 import FrancoisPhoto from "@/assets/images/sunyfrancois1.png";
 import KantipurLogo from "@/assets/images/kantipur.png";
 import MetroLogo from "@/assets/images/metro.png";
@@ -13,8 +14,7 @@ import YetiLogo from "@/assets/images/yeti.png";
 
 import type { SiteContent } from "./types";
 
-// Shown whenever a document (or a field) has not been filled in Sanity yet,
-// so the site always renders. `pnpm sanity:seed` copies these into the Studio.
+// Site content. Edit here until a CMS is connected.
 
 export const DEFAULT_CONTENT: SiteContent = {
   settings: {
@@ -22,18 +22,52 @@ export const DEFAULT_CONTENT: SiteContent = {
     siteDescription:
       "Leading in Speech and Language AI for low-resource settings: conversational AI, speech technology and language solutions built for Nepali and the languages of Nepal.",
     logo: DiyoLogo,
+    logoDark: DiyoLogoDark,
     primaryColor: "#2473cc",
     banner: {
       enabled: true,
       text: "Design mockup · Diyo AI homepage concept · for review & feedback",
     },
-    navCta: { label: "Contact us", href: "#cta" },
+    navCta: { label: "Contact us", href: "/contact" },
     nav: [
-      { href: "#services", title: "Services" },
-      { href: "#clients", title: "Clients" },
-      { href: "#language-solutions", title: "Solutions" },
-      { href: "#partners", title: "Partners" },
-      { href: "#preservation", title: "Preservation" },
+      { label: "Home", href: "/", internalLink: true },
+      {
+        label: "Services",
+        items: [
+          { label: "Translation", href: "/services/translation", internalLink: true },
+          { label: "Text-to-Speech", href: "/services/text-to-speech", internalLink: true },
+          { label: "Speech-to-Text", href: "/services/speech-to-text", internalLink: true },
+          { label: "Subtitling", href: "/services/subtitling", internalLink: true },
+        ],
+      },
+      {
+        label: "Solutions",
+        items: [
+          { label: "Conversational AI", href: "/solutions/conversational-ai", internalLink: true },
+          { label: "AI Agents", href: "/solutions/ai-agents", internalLink: true },
+          { label: "AI Calling Assistants", href: "/solutions/ai-calling-assistants", internalLink: true },
+          { label: "Website Assistant", href: "/solutions/website-assistant", internalLink: true },
+        ],
+      },
+      {
+        label: "Products",
+        items: [
+          { label: "Agent Studio", href: "https://agentstudio.diyo.ai/", externalLink: true },
+          { label: "Golu", href: "https://www.diyo.ai/golu", externalLink: true },
+          { label: "Muna", href: "https://www.diyo.ai/muna", externalLink: true },
+          { label: "Juna", href: "https://safeabortion.diyo.ai", externalLink: true },
+        ],
+      },
+      {
+        label: "More",
+        items: [
+          { label: "Language Preservation", href: "/language-preservation", internalLink: true },
+          { label: "Developers & Docs", href: "/developers", internalLink: true },
+          { label: "Blog", href: "/blog", internalLink: true },
+          { label: "Pricing", href: "/pricing", internalLink: true },
+          { label: "Contact", href: "/contact", internalLink: true },
+        ],
+      },
     ],
     contact: {
       email: "info@diyo.ai",
@@ -244,28 +278,28 @@ export const DEFAULT_CONTENT: SiteContent = {
         "Language, speech and organizational knowledge come together in localized conversations, agents and calling experiences.",
       overview: [
         {
-          href: "#conversational-ai",
+          href: "/solutions/conversational-ai",
           title: "Conversational AI",
           subtitle: "Conversations through text and voice",
           icon: "message",
         },
         {
-          href: "#ai-agents",
+          href: "/solutions/ai-agents",
           title: "AI Agents",
           subtitle: "Assistance built around your knowledge",
           icon: "cpu",
         },
         {
-          href: "#ai-agents",
-          title: "Agent Studio",
-          subtitle: "Build your own website assistant",
-          icon: "layout",
-        },
-        {
-          href: "#ai-calling",
+          href: "/solutions/ai-calling-assistants",
           title: "AI Calling Assistants",
           subtitle: "Structured voice and calling interactions",
           icon: "phone",
+        },
+        {
+          href: "/solutions/website-assistant",
+          title: "Website Assistant",
+          subtitle: "Answer visitors around the clock",
+          icon: "layout",
         },
       ],
       conversational: {

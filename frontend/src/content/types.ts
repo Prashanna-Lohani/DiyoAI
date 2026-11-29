@@ -7,6 +7,20 @@ export type ImageSource = {
 
 export type Link = { label: string; href: string };
 
+/**
+ * A navigation entry. `externalLink` opens the href in a new tab with a link
+ * icon; `internalLink` stays on this site. If neither is set it is inferred
+ * from the href. An entry with `items` becomes a dropdown (its own href is
+ * ignored).
+ */
+export type NavItem = {
+  label: string;
+  href?: string;
+  externalLink?: boolean;
+  internalLink?: boolean;
+  items?: NavItem[];
+};
+
 export type IconName =
   | "message"
   | "cpu"
@@ -37,11 +51,13 @@ export type SiteSettings = {
   siteTitle: string;
   siteDescription: string;
   logo: ImageSource;
+  /** Logo variant shown in dark mode (light "Diyo" wordmark). */
+  logoDark?: ImageSource;
   favicon?: ImageSource;
   primaryColor: string;
   banner: { enabled: boolean; text: string };
   navCta: Link;
-  nav: { title: string; href: string }[];
+  nav: NavItem[];
   contact: { email: string; phone: string; address: string };
   footer: {
     tagline: string;

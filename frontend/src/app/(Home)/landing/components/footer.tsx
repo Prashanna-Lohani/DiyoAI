@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 
 import type { SiteSettings } from "@/content";
+import { NavAnchor } from "@/components/nav-link";
 
 export function DashboardFiveFooter({ settings }: { settings: SiteSettings }) {
   const { contact, footer } = settings;
@@ -18,13 +19,24 @@ export function DashboardFiveFooter({ settings }: { settings: SiteSettings }) {
   return (
     <footer
       id="cta"
-      className="scroll-mt-24 border-t border-primary/20 bg-[#d6e6f9] px-6 py-16 md:px-8 lg:px-12"
+      className="scroll-mt-24 border-t border-primary/20 bg-tint-3 px-6 py-16 md:px-8 lg:px-12"
     >
       <div className="mx-auto max-w-312">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.6fr_1fr_1.1fr_1.15fr_0.9fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
           <div>
             <div className="mb-3.5 inline-block max-w-full">
-              <Image src={settings.logo} alt="Diyo.ai" className="h-9 w-auto" />
+              <Image
+                src={settings.logo}
+                alt="Diyo.ai"
+                className={settings.logoDark ? "h-9 w-auto dark:hidden" : "h-9 w-auto"}
+              />
+              {settings.logoDark && (
+                <Image
+                  src={settings.logoDark}
+                  alt="Diyo.ai"
+                  className="hidden h-9 w-auto dark:block"
+                />
+              )}
             </div>
             <p className="max-w-64 text-sm text-muted-foreground">
               {footer.tagline}
@@ -64,19 +76,17 @@ export function DashboardFiveFooter({ settings }: { settings: SiteSettings }) {
             </ul>
           </div>
 
-          {footer.groups.map((group) => (
-            <div key={group.title}>
+          {settings.nav.filter((group) => group.items?.length).map((group) => (
+            <div key={group.label}>
               <h2 className="mb-4 text-sm font-bold text-foreground">
-                {group.title}
+                {group.label}
               </h2>
-              {group.links.map((link) => (
-                <a
+              {group.items?.map((link) => (
+                <NavAnchor
                   key={link.label}
-                  href={link.href}
+                  item={link}
                   className="block py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </a>
+                />
               ))}
             </div>
           ))}

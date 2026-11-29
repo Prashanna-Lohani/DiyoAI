@@ -10,12 +10,14 @@ import { cn } from "@/lib/utils";
 
 type Milestones = PageContent["milestones"];
 
+// Light: pastel card with a dark number. Dark: translucent tinted card with a
+// light number and a thin matching border, so both stay readable.
 const CARD_TONES = [
-  "bg-blue-50 text-blue-700",
-  "bg-emerald-50 text-emerald-700",
-  "bg-sky-50 text-sky-700",
-  "bg-indigo-50 text-indigo-700",
-  "bg-teal-50 text-teal-700",
+  "bg-blue-50 text-blue-700 dark:border dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-blue-300",
+  "bg-emerald-50 text-emerald-700 dark:border dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300",
+  "bg-sky-50 text-sky-700 dark:border dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-sky-300",
+  "bg-indigo-50 text-indigo-700 dark:border dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300",
+  "bg-teal-50 text-teal-700 dark:border dark:border-teal-400/25 dark:bg-teal-500/15 dark:text-teal-300",
 ];
 
 function useInView<T extends HTMLElement>(threshold = 0.4) {
@@ -93,7 +95,7 @@ function StatCard({
         {display.toFixed(milestone.decimals ?? 0)}
         {milestone.suffix}
       </span>
-      <span className="text-sm text-foreground/70">{milestone.label}</span>
+      <span className="text-sm text-foreground/70 dark:text-foreground/85">{milestone.label}</span>
     </motion.div>
   );
 }
