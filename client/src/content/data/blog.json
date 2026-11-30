@@ -1,7 +1,7 @@
 {
   "posts": [
     {
-      "slug": "building-speech-ai-for-nepali",
+      "slug": "building-speech-ai-for-nepal",
       "title": "Building speech AI for Nepali: what we learned",
       "status": "archived",
       "excerpt": "Low-resource languages need more than a translated model. Here is how we approached data, dialects and evaluation.",
@@ -14,16 +14,13 @@
     {
       "slug": "conversational-ai-for-customer-support",
       "title": "Conversational AI for customer support in local languages",
+      "status": "published",
       "excerpt": "Customers prefer to be helped in their own language. See how voice and chat assistants cut wait times.",
       "category": "Solutions",
       "author": "Aarav Sharma",
       "date": "2026-02-27",
       "image": "/blog/budapest-parliament.jpg",
-      "body": [
-        "Support teams spend most of their day answering the same questions. A conversational assistant can handle those instantly, in Nepali or English.",
-        "The key is a good handoff. When the assistant is unsure, it passes the full context to a human agent so the customer never repeats themselves.",
-        "Start with your top ten questions, measure resolution rate, and expand from there."
-      ]
+      "content": "<p>Support teams spend most of their day answering the same questions. A conversational assistant can handle those instantly, in Nepali or English.</p><p>The key is a good handoff. When the assistant is unsure, it passes the full context to a human agent so the customer never repeats themselves.</p><p>Start with your top ten questions, measure resolution rate, and expand from there. Prashanna </p>"
     },
     {
       "slug": "preserving-endangered-languages-with-ai",

@@ -3,6 +3,7 @@ import {
   DEFAULT_PRESERVATION_PAGE,
   type PreservationPage,
 } from "./preservation-page";
+import { fillNavDescriptions } from "./nav";
 import { SECTION_IDS, type SiteContent } from "./types";
 
 export { DEFAULT_CONTENT } from "./defaults";
@@ -13,7 +14,9 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 /** Derives the fields editors should never have to type by hand. Idempotent. */
 function normalize(content: SiteContent): SiteContent {
-  const { page } = content;
+  const { page, settings } = content;
+
+  settings.nav = fillNavDescriptions(settings.nav, DEFAULT_CONTENT.settings.nav);
 
 
   page.services.choices = page.services.choices.map((choice, i) => {

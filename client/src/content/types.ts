@@ -18,6 +18,8 @@ export type NavItem = {
   href?: string;
   externalLink?: boolean;
   internalLink?: boolean;
+  /** One line shown under the label in the menu panel. */
+  description?: string;
   items?: NavItem[];
 };
 

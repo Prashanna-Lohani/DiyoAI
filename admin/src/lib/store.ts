@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+import { DEFAULT_CONTENT } from "@client/content/defaults";
 import { isImageValue, merge } from "@client/content/merge";
+import { fillNavDescriptions } from "@client/content/nav";
+import type { NavItem } from "@client/content/types";
 
 import type { DocDef } from "./docs";
 
@@ -21,7 +24,12 @@ export async function readOverride(key: string): Promise<unknown> {
 /** The document as the website will show it: code defaults + saved edits. */
 export async function readEffective(doc: DocDef) {
   const saved = await readOverride(doc.key);
-  return { value: merge(doc.defaults(), saved) as Record<string, unknown>, hasSaved: saved !== undefined };
+  const value = merge(doc.defaults(), saved) as Record<string, unknown>;
+  // Show the menu captions the website will use, even for menus saved without them.
+  if (doc.key === "settings" && Array.isArray(value.nav)) {
+    value.nav = fillNavDescriptions(value.nav as NavItem[], DEFAULT_CONTENT.settings.nav);
+  }
+  return { value, hasSaved: saved !== undefined };
 }
 
 /** Images are managed in code, so they are never written to the JSON files. */

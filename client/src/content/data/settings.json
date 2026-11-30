@@ -17,24 +17,29 @@
         {
           "label": "Translation",
           "href": "/services/translation",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Bring meaning across Nepali and English"
         },
         {
           "label": "Text-to-Speech",
           "href": "/services/text-to-speech",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Natural Nepali voices from any text"
         },
         {
           "label": "Speech-to-Text",
           "href": "/services/speech-to-text",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Accurate Nepali transcription"
         },
         {
           "label": "Subtitling",
           "href": "/services/subtitling",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Timed captions for any video"
         }
-      ]
+      ],
+      "description": "Language technology for every format"
     },
     {
       "label": "Solutions",
@@ -42,29 +47,29 @@
         {
           "label": "Conversational AI",
           "href": "/solutions/conversational-ai",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Chatbots and voice bots in your language"
         },
         {
           "label": "AI Agents",
           "href": "/solutions/ai-agents",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Assistants built on your own knowledge"
         },
         {
           "label": "AI Calling Assistants",
           "href": "/solutions/ai-calling-assistants",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Structured voice calls with a path to a person"
         },
         {
           "label": "Website Assistant",
           "href": "/solutions/website-assistant",
-          "internalLink": true
-        },
-        {
-          "label": "Prashanna Agent ",
-          "href": "/Prashanna",
-          "internalLink": false
+          "internalLink": true,
+          "description": "Answer visitors around the clock"
         }
-      ]
+      ],
+      "description": "AI for real-world conversations"
     },
     {
       "label": "Products",
@@ -72,24 +77,29 @@
         {
           "label": "Agent Studio",
           "href": "https://agentstudio.diyo.ai/",
-          "externalLink": true
+          "externalLink": true,
+          "description": "Build your own website assistant"
         },
         {
           "label": "Golu",
           "href": "https://www.diyo.ai/golu",
-          "externalLink": true
+          "externalLink": true,
+          "description": "News, fun and help in Nepali"
         },
         {
           "label": "Muna",
           "href": "https://www.diyo.ai/muna",
-          "externalLink": true
+          "externalLink": true,
+          "description": "AI for accessible public service"
         },
         {
           "label": "Juna",
           "href": "https://safeabortion.diyo.ai",
-          "externalLink": true
+          "externalLink": true,
+          "description": "Confidential health information"
         }
-      ]
+      ],
+      "description": "Ready-to-use Diyo products"
     },
     {
       "label": "More",
@@ -97,29 +107,35 @@
         {
           "label": "Language Preservation",
           "href": "/language-preservation",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Keeping the languages of Nepal alive"
         },
         {
           "label": "Developers & Docs",
           "href": "/developers",
-          "internalLink": true
+          "internalLink": true,
+          "description": "APIs, SDKs and release notes"
         },
         {
           "label": "Blog",
           "href": "/blog",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Ideas and updates from the team"
         },
         {
           "label": "Pricing",
           "href": "/pricing",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Simple plans that grow with you"
         },
         {
           "label": "Contact",
           "href": "/contact",
-          "internalLink": true
+          "internalLink": true,
+          "description": "Talk to the Diyo team"
         }
-      ]
+      ],
+      "description": "Everything else about Diyo"
     }
   ],
   "contact": {

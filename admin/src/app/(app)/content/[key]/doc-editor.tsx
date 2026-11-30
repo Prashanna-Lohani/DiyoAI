@@ -30,7 +30,10 @@ const TITLE_KEYS = ["title", "name", "label", "heading", "question", "slug", "ve
 
 const isObj = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
 
+const LABELS: Record<string, string> = { href: "Link", externalLink: "External link (opens in a new tab)", internalLink: "Internal link (same tab)" };
+
 const pretty = (key: string) => {
+  if (LABELS[key]) return LABELS[key];
   const words = key.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[-_]/g, " ").toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
@@ -80,7 +83,10 @@ function exampleFrom(items: unknown[], fallback: unknown[]): unknown {
 const fieldKeys = (item: Json, example: unknown) => {
   const keys = new Set(Object.keys(item));
   if (isObj(example)) for (const k of Object.keys(example)) if (blank(example[k]) !== undefined) keys.add(k);
-  return [...keys].filter((k) => !HIDDEN_KEYS.has(k));
+  // A menu entry with sub-items is only a heading: its own link settings are unused.
+  const heading = Array.isArray(item.items) && item.items.length > 0 && "label" in item;
+  const unused = heading ? new Set(["href", "externalLink", "internalLink"]) : new Set<string>();
+  return [...keys].filter((k) => !HIDDEN_KEYS.has(k) && !unused.has(k));
 };
 
 const defaultsAt = (root: unknown, path: Path): unknown => {
@@ -243,7 +249,9 @@ function Field({
   onChange: (path: Path, next: unknown) => void;
   depth: number;
 }) {
-  const label = pretty(name);
+  const isCaption = name === "description" && path[0] === "nav";
+  const label = isCaption ? "Caption" : pretty(name);
+  const hint = isCaption ? "Short line shown under the title in the menu panel." : undefined;
 
   if (isImageValue(value)) {
     const image = value as { src: string; width: number; height: number };
@@ -310,7 +318,7 @@ function Field({
       </label>
     );
   }
-  const long = text.includes("\n") || text.length > 80 || LONG_TEXT.test(name);
+  const long = !isCaption && (text.includes("\n") || text.length > 80 || LONG_TEXT.test(name));
   return (
     <label className="block">
       <Label>{label}</Label>
@@ -319,6 +327,7 @@ function Field({
       ) : (
         <input type="text" value={text} onChange={(e) => onChange(path, e.target.value)} className={INPUT} />
       )}
+      {hint && <span className="mt-1 block text-xs text-muted-foreground">{hint}</span>}
     </label>
   );
 }
