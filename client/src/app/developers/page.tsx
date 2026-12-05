@@ -25,8 +25,8 @@ const sample = (version: string) => `curl https://api.diyo.ai/v${version.split("
   -H "Content-Type: application/json" \\
   -d '{ "text": "Hello", "source": "en", "target": "ne" }'`;
 
-export default function DevelopersPage() {
-  const RELEASES = getReleases();
+export default async function DevelopersPage() {
+  const RELEASES = await getReleases();
   const LATEST = RELEASES[0];
   if (!LATEST) return null;
   return (

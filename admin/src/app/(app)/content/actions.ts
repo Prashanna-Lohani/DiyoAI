@@ -40,7 +40,11 @@ export async function saveDoc(key: string, json: string): Promise<SaveResult> {
 export async function resetDoc(key: string): Promise<SaveResult> {
   const denied = await guard(key);
   if (denied) return { ok: false, ...denied };
-  await deleteOverride(key);
+  try {
+    await deleteOverride(key);
+  } catch (error) {
+    return { ok: false, error: `Could not reset: ${error instanceof Error ? error.message : "unknown error"}` };
+  }
   revalidatePath(`/content/${key}`);
   return { ok: true };
 }

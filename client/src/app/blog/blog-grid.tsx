@@ -7,6 +7,8 @@ import { FiArrowRight } from "react-icons/fi";
 
 import { formatDate, type BlogPost } from "@/content/blog";
 
+import { HotBadge, ViewCount, cardClasses } from "./post-stats";
+
 const GRADIENTS = [
   "from-[#2473cc] to-[#6fb1f5]",
   "from-[#1b5aa5] to-[#4f9be0]",
@@ -28,7 +30,7 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
         >
           <Link
             href={`/blog/${post.slug}`}
-            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card/90 shadow-lg shadow-primary/5 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/20"
+            className={cardClasses(post.hot)}
           >
             <div className="relative h-44 overflow-hidden">
               {post.image ? (
@@ -48,6 +50,7 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
               <span className="absolute top-4 left-4 rounded-full bg-card/90 px-3 py-1 text-xs font-bold text-primary">
                 {post.category}
               </span>
+              {post.hot ? <HotBadge className="absolute top-4 right-4" /> : null}
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h2 className="text-xl font-bold text-foreground transition-colors group-hover:text-primary">
@@ -57,8 +60,9 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
                 {post.excerpt}
               </p>
               <div className="mt-5 flex items-center justify-between text-xs text-muted-foreground">
-                <span>
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {formatDate(post.date)}
+                  <ViewCount views={post.views} />
                 </span>
                 <FiArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
               </div>

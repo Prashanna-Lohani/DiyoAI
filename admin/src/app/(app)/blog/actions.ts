@@ -6,7 +6,8 @@ import { revalidatePath } from "next/cache";
 import type { BlogPost, BlogStatus } from "@client/content/blog";
 import { cleanHtml } from "@client/lib/sanitize-html";
 
-import { getPosts, savePosts, slugify } from "@/lib/posts";
+import { ApiError } from "@/lib/api";
+import { createPost, getPosts, slugify, updatePost } from "@/lib/posts";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 export type PostResult = { ok: true; slug: string } | { ok: false; error: string };
@@ -54,9 +55,12 @@ export async function savePost(originalSlug: string | null, input: BlogPost): Pr
     content,
   };
 
-  const index = originalSlug ? posts.findIndex((p) => p.slug === originalSlug) : -1;
-  const next = index >= 0 ? posts.map((p, i) => (i === index ? post : p)) : [post, ...posts];
-  await savePosts(next);
+  try {
+    if (originalSlug) await updatePost(originalSlug, post);
+    else await createPost(post);
+  } catch (error) {
+    return { ok: false, error: error instanceof ApiError ? error.message : "Could not save the post." };
+  }
   revalidatePath("/blog");
   return { ok: true, slug };
 }

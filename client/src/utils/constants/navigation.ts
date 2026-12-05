@@ -17,7 +17,6 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     title: 'Product',
     links: [
       { href: '#features', label: 'Features' },
-      { href: '#pricing', label: 'Pricing' },
       { href: '#platform', label: 'Platform' },
       { href: '#security', label: 'Security' },
     ],

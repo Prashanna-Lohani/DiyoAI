@@ -13,7 +13,7 @@ export async function DocsLayout({
   current?: string;
   children: ReactNode;
 }) {
-  const releases = getReleases();
+  const releases = await getReleases();
   const latest = releases[0];
   const linkClass = (active: boolean) =>
     cn(

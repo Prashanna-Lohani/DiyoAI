@@ -86,6 +86,13 @@ export function ContactForm() {
           className="w-full rounded-xl border border-input bg-transparent px-2.5 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"
         />
       </Field>
+      {/* Spam trap: hidden from people, bots fill it in and are ignored. */}
+      <div aria-hidden="true" className="absolute -left-2499.75 h-0 w-0 overflow-hidden">
+        <label>
+          Website
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       {status === "error" && (
         <p role="alert" className="text-sm text-destructive">
           Something went wrong. Please try again.

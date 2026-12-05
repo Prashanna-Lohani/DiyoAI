@@ -87,7 +87,7 @@ export function ContactView({
             <div className="relative z-10">
               <h2 className="text-2xl font-bold">Get in touch</h2>
               <p className="mt-2 max-w-xs text-sm text-primary-foreground/80">
-                Questions about our services, solutions or pricing? We would love to hear from you.
+                Questions about our services or solutions? We would love to hear from you.
               </p>
               <ul className="mt-8 space-y-5">
                 {items.map(({ icon: Icon, label, value, href }, i) => {

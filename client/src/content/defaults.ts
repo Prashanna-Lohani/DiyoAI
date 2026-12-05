@@ -68,7 +68,6 @@ export const DEFAULT_CONTENT: SiteContent = {
           { label: "Language Preservation", href: "/language-preservation", internalLink: true, description: "Keeping the languages of Nepal alive" },
           { label: "Developers & Docs", href: "/developers", internalLink: true, description: "APIs, SDKs and release notes" },
           { label: "Blog", href: "/blog", internalLink: true, description: "Ideas and updates from the team" },
-          { label: "Pricing", href: "/pricing", internalLink: true, description: "Simple plans that grow with you" },
           { label: "Contact", href: "/contact", internalLink: true, description: "Talk to the Diyo team" },
         ],
       },

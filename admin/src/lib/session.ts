@@ -1,3 +1,4 @@
+// The cookie is signed (not encrypted) and httpOnly; it carries the backend API token.
 // Edge-compatible (Web Crypto) so the same code runs in middleware and server actions.
 
 export const SESSION_COOKIE = "diyo_admin_session";
@@ -24,16 +25,16 @@ async function hmacKey() {
   ]);
 }
 
-export async function createSession(email: string) {
+export async function createSession(email: string, token: string) {
   const payload = toBase64Url(
-    encoder.encode(JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE })),
+    encoder.encode(JSON.stringify({ email, token, exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE })),
   );
   const signature = await crypto.subtle.sign("HMAC", await hmacKey(), encoder.encode(payload));
   return `${payload}.${toBase64Url(new Uint8Array(signature))}`;
 }
 
 /** Returns the signed-in email, or null for a missing, forged or expired cookie. */
-export async function verifySession(token: string | undefined): Promise<{ email: string } | null> {
+export async function verifySession(token: string | undefined): Promise<{ email: string; token: string } | null> {
   if (!token) return null;
   const [payload, signature] = token.split(".");
   if (!payload || !signature) return null;
@@ -45,8 +46,8 @@ export async function verifySession(token: string | undefined): Promise<{ email:
       encoder.encode(payload),
     );
     if (!valid) return null;
-    const data = JSON.parse(new TextDecoder().decode(fromBase64Url(payload))) as { email: string; exp: number };
-    return data.exp > Math.floor(Date.now() / 1000) ? { email: data.email } : null;
+    const data = JSON.parse(new TextDecoder().decode(fromBase64Url(payload))) as { email: string; token?: string; exp: number };
+    return data.token && data.exp > Math.floor(Date.now() / 1000) ? { email: data.email, token: data.token } : null;
   } catch {
     return null;
   }

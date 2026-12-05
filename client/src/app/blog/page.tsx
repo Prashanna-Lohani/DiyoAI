@@ -15,7 +15,7 @@ export default async function BlogPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const allPosts = getBlogPosts();
+  const allPosts = await getBlogPosts();
   const totalPages = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
   const requested = Number((await searchParams).page);
   const page = Number.isInteger(requested)

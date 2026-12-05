@@ -4,7 +4,6 @@ import { DEFAULT_CONTENT } from "@client/content/defaults";
 import { BLOG_POSTS } from "@client/content/blog";
 import { RELEASES } from "@client/content/docs";
 import { DEFAULT_PRESERVATION_PAGE } from "@client/content/preservation-page";
-import { DEFAULT_PRICING } from "@client/content/pricing";
 import { SERVICE_PAGES } from "@client/content/services-pages";
 import { SOLUTION_PAGES } from "@client/content/solutions-pages";
 
@@ -52,7 +51,7 @@ export const DOCS: DocDef[] = [
   { key: "service-pages", label: "Service pages", group: "Pages", description: "Steps and use cases for each /services/… page.", defaults: () => ({ pages: SERVICE_PAGES }) },
   { key: "solution-pages", label: "Solution pages", group: "Pages", description: "Every /solutions/… page: features, steps, FAQ and more.", defaults: () => ({ pages: SOLUTION_PAGES }) },
   { key: "blog", label: "Blog posts", group: "Pages", href: "/blog", description: "Add, edit and remove blog posts.", defaults: () => ({ posts: BLOG_POSTS }) },
-  { key: "pricing", label: "Pricing", group: "Pages", description: "The pricing page and its plans.", defaults: () => ({ ...DEFAULT_PRICING }) },
+  { key: "contact", label: "Contact us", group: "Pages", href: "/contact", description: "Choose which email addresses receive the messages sent from the Contact us page, and read them here.", defaults: () => ({}) },
   { key: "docs", label: "Developers & Docs", group: "Pages", description: "Release notes by version.", defaults: () => ({ releases: RELEASES }) },
 ];
 

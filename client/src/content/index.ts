@@ -53,20 +53,20 @@ function normalize(content: SiteContent): SiteContent {
 import { getDoc, readOverride } from "./cms";
 import { merge } from "./merge";
 
-// Defaults live in the code; anything saved in the admin app (one JSON file per
-// document in ./data) is laid on top of them.
+// Defaults live in the code; anything saved in the admin app (stored in the
+// backend database) is laid on top of them.
 export async function getSiteContent(): Promise<SiteContent> {
   const d = structuredClone(DEFAULT_CONTENT);
   const page = { ...d.page } as Record<string, unknown>;
   for (const id of SECTION_IDS) {
-    page[id] = merge(d.page[id], readOverride(`home-${id}`));
+    page[id] = merge(d.page[id], await readOverride(`home-${id}`));
   }
-  const layout = (readOverride("home-layout") as { layout?: SiteContent["page"]["layout"] } | undefined)?.layout;
+  const layout = ((await readOverride("home-layout")) as { layout?: SiteContent["page"]["layout"] } | undefined)?.layout;
   if (layout && layout.length > 0) page.layout = layout;
 
   return normalize({
-    settings: merge(d.settings, readOverride("settings")),
-    hero: merge(d.hero, readOverride("hero")),
+    settings: merge(d.settings, await readOverride("settings")),
+    hero: merge(d.hero, await readOverride("hero")),
     page: page as SiteContent["page"],
   });
 }

@@ -10,25 +10,27 @@ import { getBlogPost, getBlogPosts } from "@/content/get";
 import { SiteShell } from "@/components/site-shell";
 
 import { RelatedCarousel } from "../related-carousel";
+import { HotBadge, ViewCount } from "../post-stats";
+import { ViewTracker } from "../view-tracker";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getBlogPosts().map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  return (await getBlogPosts()).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getBlogPost((await params).slug);
+  const post = await getBlogPost((await params).slug);
   return post
     ? { title: `${post.title} | Diyo AI`, description: post.excerpt }
     : {};
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const post = getBlogPost((await params).slug);
+  const post = await getBlogPost((await params).slug);
   if (!post) notFound();
 
-  const related = getBlogPosts().filter((p) => p.slug !== post.slug).slice(0, 8);
+  const related = (await getBlogPosts()).filter((p) => p.slug !== post.slug).slice(0, 8);
 
   return (
     <SiteShell>
@@ -46,9 +48,15 @@ export default async function BlogPostPage({ params }: Props) {
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {post.author} · {formatDate(post.date)}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <span>
+              {post.author ? `${post.author} · ` : ""}
+              {formatDate(post.date)}
+            </span>
+            <ViewCount views={post.views} />
+            {post.hot ? <HotBadge /> : null}
+          </div>
+          <ViewTracker slug={post.slug} />
           {post.image ? (
             <div className="relative mt-8 h-64 w-full overflow-hidden rounded-2xl md:h-105">
               <Image

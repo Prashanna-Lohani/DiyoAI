@@ -1,0 +1,16 @@
+{% autoescape off %}{% if is_test %}TEST EMAIL - sent from the Diyo.ai admin to check that email works.
+
+{% endif %}New message from the Diyo.ai contact form
+
+Name:    {{ name }}
+Email:   {{ email }}{% if address %}
+Address: {{ address }}{% endif %}
+
+Message:
+{{ message }}
+
+--
+Reply to this email to answer {{ name }} directly.
+Received {{ received }}
+You get this because your address is listed under Contact us in the Diyo.ai admin.
+{% endautoescape %}

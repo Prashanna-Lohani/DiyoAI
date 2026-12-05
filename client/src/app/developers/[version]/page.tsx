@@ -11,13 +11,13 @@ import { ReleaseNotes } from "../release-notes";
 
 type Props = { params: Promise<{ version: string }> };
 
-export function generateStaticParams() {
-  return getReleases().map((release) => ({ version: release.version }));
+export async function generateStaticParams() {
+  return (await getReleases()).map((release) => ({ version: release.version }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { version } = await params;
-  const release = getReleases().find((r) => r.version === version);
+  const release = (await getReleases()).find((r) => r.version === version);
   return release
     ? { title: `v${release.version} release notes | Diyo AI` }
     : {};
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ReleasePage({ params }: Props) {
   const { version } = await params;
-  const release = getReleases().find((r) => r.version === version);
+  const release = (await getReleases()).find((r) => r.version === version);
   if (!release) notFound();
 
-  const RELEASES = getReleases();
+  const RELEASES = await getReleases();
   const LATEST = RELEASES[0];
   const index = RELEASES.findIndex((r) => r.version === release.version);
   const newer = RELEASES[index - 1];

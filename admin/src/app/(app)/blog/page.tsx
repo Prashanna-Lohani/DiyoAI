@@ -77,6 +77,11 @@ export default async function BlogList({ searchParams }: { searchParams: Promise
                 <span className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold capitalize bg-card/95 shadow-sm backdrop-blur ${BADGE[state]}`}>
                   {state}
                 </span>
+                {post.hot && (
+                  <span className="absolute top-3 right-3 rounded-full bg-linear-to-r from-orange-500 to-rose-500 px-3 py-1 text-xs font-extrabold tracking-wide text-white uppercase shadow-sm">
+                    🔥 Hot
+                  </span>
+                )}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">{post.category}</span>
@@ -84,6 +89,7 @@ export default async function BlogList({ searchParams }: { searchParams: Promise
                 <span className="mt-auto pt-4 text-xs text-muted-foreground">
                   {post.author && `${post.author} · `}
                   {formatDate(post.date)}
+                  {post.views !== undefined && ` · ${post.views.toLocaleString("en-US")} ${post.views === 1 ? "view" : "views"}`}
                 </span>
               </div>
             </Link>

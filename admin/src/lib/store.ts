@@ -1,23 +1,21 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-
 import { DEFAULT_CONTENT } from "@client/content/defaults";
 import { isImageValue, merge } from "@client/content/merge";
 import { fillNavDescriptions } from "@client/content/nav";
 import type { NavItem } from "@client/content/types";
 
+import { ApiError, api } from "./api";
 import type { DocDef } from "./docs";
 
-// The admin and the website live side by side; edits are saved as JSON files
-// inside the website project so they are committed and deployed with it.
-const DATA_DIR = path.join(process.cwd(), "..", "client", "src", "content", "data");
-const fileFor = (key: string) => path.join(DATA_DIR, `${key}.json`);
+// Edits are saved in the backend database (Django, /api/documents/<key>/) as JSON.
+// Only the changes are stored; the website layers them over its code defaults.
 
+/** The saved edits for a document, or undefined when nothing has been saved. */
 export async function readOverride(key: string): Promise<unknown> {
   try {
-    return JSON.parse(await fs.readFile(fileFor(key), "utf8"));
-  } catch {
-    return undefined;
+    return (await api<{ data: unknown }>(`/documents/${key}/`)).data;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return undefined;
+    throw error;
   }
 }
 
@@ -32,7 +30,7 @@ export async function readEffective(doc: DocDef) {
   return { value, hasSaved: saved !== undefined };
 }
 
-/** Images are managed in code, so they are never written to the JSON files. */
+/** Images are managed in code, so they are never saved with the edits. */
 function stripImages(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stripImages);
   if (typeof value === "object" && value !== null) {
@@ -46,10 +44,9 @@ function stripImages(value: unknown): unknown {
 }
 
 export async function writeOverride(key: string, value: unknown) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(fileFor(key), JSON.stringify(stripImages(value), null, 2) + "\n", "utf8");
+  await api(`/documents/${key}/`, { method: "PUT", json: { data: stripImages(value) } });
 }
 
 export async function deleteOverride(key: string) {
-  await fs.rm(fileFor(key), { force: true });
+  await api(`/documents/${key}/`, { method: "DELETE" });
 }

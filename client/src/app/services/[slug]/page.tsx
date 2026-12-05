@@ -9,12 +9,12 @@ import { ServiceView } from "./service-view";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getServicePages().map((page) => ({ slug: page.slug }));
+export async function generateStaticParams() {
+  return (await getServicePages()).map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = getServicePage((await params).slug);
+  const page = await getServicePage((await params).slug);
   if (!page) return {};
   const { page: content } = await getSiteContent();
   const choice = content.services.choices.find((c) => c.id === page.id);
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Props) {
-  const page = getServicePage((await params).slug);
+  const page = await getServicePage((await params).slug);
   if (!page) notFound();
 
   const { page: content } = await getSiteContent();

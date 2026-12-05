@@ -13,6 +13,10 @@ export type BlogPost = {
   image?: string;
   /** Plain paragraphs (older posts). */
   body?: string[];
+  /** How many times the post was opened. Missing when the backend is not available. */
+  views?: number;
+  /** True for the single most-viewed post; if posts tie, the most recent one. */
+  hot?: boolean;
   /** Rich text (HTML) written in the admin editor; takes priority over body. */
   content?: string;
 };

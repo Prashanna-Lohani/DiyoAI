@@ -7,7 +7,7 @@ const RISE = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
 };
 
-/** Animated hero used at the top of inner pages (blog, pricing). */
+/** Animated hero used at the top of inner pages (blog, contact). */
 export function PageHeader({
   eyebrow,
   title,

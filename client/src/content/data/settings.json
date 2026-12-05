@@ -123,12 +123,6 @@
           "description": "Ideas and updates from the team"
         },
         {
-          "label": "Pricing",
-          "href": "/pricing",
-          "internalLink": true,
-          "description": "Simple plans that grow with you"
-        },
-        {
           "label": "Contact",
           "href": "/contact",
           "internalLink": true,
